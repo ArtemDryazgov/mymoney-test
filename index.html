@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<meta name="apple-mobile-web-app-title" content="Мой заработок">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Мой заработок</title>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="xlsx.mini.min.js"></script>
+<script defer src="model.js"></script>
+<script defer src="backup.js?v=5"></script>
+<script defer src="cloud-config.js"></script>
+<script defer src="cloud.js"></script>
+<script defer src="app.js?v=6-cloud"></script>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<section id="cloud-gate" class="panel cloud-login" aria-labelledby="cloud-title">
+  <h1 id="cloud-title">Мой заработок</h1>
+  <p class="muted">Облачное хранение · тестовая версия</p>
+  <form id="cloud-login">
+    <label class="field">Почта<input name="email" type="email" autocomplete="username" required></label>
+    <label class="field">Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" class="primary">Войти</button>
+  </form>
+  <p id="cloud-auth-error" class="error" role="alert" hidden></p>
+</section>
+<a id="cloud-skip" hidden class="skip" href="#main">К содержанию</a>
+<aside id="cloud-nav" class="sidebar" hidden>
+  <div class="brand"><span class="logo" aria-hidden="true">₽</span><span>Мой заработок<small>ЛИЧНЫЙ УЧЁТ</small></span></div>
+  <nav aria-label="Разделы">
+    <button data-page="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z M9 20v-6h6v6"/></svg>Главная</button>
+    <button data-page="shifts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Смены</button>
+    <button data-page="orders"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="3"/></svg>Подсветки</button>
+    <button data-page="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--nav-bg)"/><circle cx="15" cy="12" r="2" fill="var(--nav-bg)"/><circle cx="10" cy="18" r="2" fill="var(--nav-bg)"/></svg>Настройки</button>
+  </nav>
+  <div class="local"><span></span> Данные в закрытом облаке</div>
+</aside>
+<main id="main" tabindex="-1" hidden>
+  <header class="top"><div><p class="eyebrow">МОЙ ЗАРАБОТОК / <span id="section-name"></span></p><h1 id="title"></h1></div>
+  <div class="period" id="period"><button id="prev" class="arrow" aria-label="Предыдущий месяц">‹</button><label class="sr" for="month">Месяц отчёта</label><input id="month" type="month" required min="1900-01" max="9999-12"><button id="next" class="arrow" aria-label="Следующий месяц">›</button></div></header>
+  <div class="actions cloud-controls"><span id="cloud-role" class="muted"></span><button type="button" class="secondary" id="cloud-refresh">Обновить данные</button><button type="button" class="secondary" id="cloud-logout">Выйти</button></div>
+  <p id="storage-warning" role="alert" class="warning" hidden></p>
+  <div id="content"></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><form id="editor"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="icon-button" id="close" autofocus aria-label="Закрыть">×</button></div><div id="fields" class="dialog-body"></div><div class="dialog-foot"><p id="error" class="error" role="alert" hidden></p><button type="button" class="secondary template-toggle" id="template-toggle" hidden>Сохранить как шаблон</button><div class="actions"><button type="button" class="secondary" id="cancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div></div></form></dialog>
+<input type="file" id="backup-file" accept=".json,application/json" hidden>
+<dialog id="restore-dialog" aria-labelledby="restore-title"><div class="dialog-head"><h2 id="restore-title">Восстановление данных</h2></div><div class="dialog-body"><p id="restore-count"></p><p class="muted section-note">Текущие смены, заказы, шаблоны и прайс будут полностью заменены. Перед заменой можно скачать их резервную копию.</p><button type="button" class="secondary" id="before-restore">Скачать текущую копию</button><p id="restore-error" class="error" role="alert" hidden></p></div><div class="dialog-foot actions"><button type="button" class="secondary" id="restore-cancel" autofocus>Отмена</button><button type="button" class="danger" id="restore-confirm">Заменить данные</button></div></dialog>
+<div id="notice" class="toast" role="status" hidden></div>
+</body>
+</html>
